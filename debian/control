@@ -43,4 +43,4 @@ Description: transport-independent RPC library - common files
  library, providing among others support for RPC (and in turn, NFS) over IPv6.
  .
  This package contains the netconfig configuration file as well as the
- assiciated manpage.
+ associated manpage.
