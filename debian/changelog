@@ -1,4 +1,4 @@
-libtirpc (1.1.4-1) UNRELEASED; urgency=medium
+libtirpc (1.1.4-1) unstable; urgency=medium
 
   * New maintainer. Closes: #925044
   * Update package to use debhelper-compat (= 12):
@@ -12,7 +12,7 @@ libtirpc (1.1.4-1) UNRELEASED; urgency=medium
     - Fix typo in libtirpc-devel long description
   * Bump Standards-Version to 4.4.0. No changes required.
 
- -- Josue Ortega <josue@debian.org>  Sun, 01 Sep 2019 11:36:24 -0600
+ -- Josue Ortega <josue@debian.org>  Sun, 01 Sep 2019 12:43:24 -0600
 
 libtirpc (1.1.4-0.4) unstable; urgency=medium
 
