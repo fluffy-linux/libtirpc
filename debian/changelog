@@ -1,6 +1,8 @@
 libtirpc (1.1.4-1) UNRELEASED; urgency=medium
 
   * New maintainer. Closes: #925044
+  * Update package to use debhelper-compat (= 12):
+    - Remove dh-autoreconf, autotools-dev from build depends
 
  -- Josue Ortega <josue@debian.org>  Sun, 01 Sep 2019 11:36:24 -0600
 
