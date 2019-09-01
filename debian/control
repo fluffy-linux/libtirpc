@@ -1,6 +1,6 @@
 Source: libtirpc
 Priority: optional
-Maintainer: Anibal Monsalve Salazar <anibal@debian.org>
+Maintainer: Josue Ortega <josue@debian.org>
 Build-Depends: debhelper (>= 9), autotools-dev, libtool, pkg-config, dh-autoreconf, libkrb5-dev
 Standards-Version: 4.2.1
 Section: libs
