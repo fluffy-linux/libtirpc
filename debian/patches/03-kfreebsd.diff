@@ -1,3 +1,7 @@
+Description: Fix build on non Linux architectures
+Author: Andreas Beckmann <anbe@debian.org>
+Last-Update: 2019-09-01
+
 Index: b/src/svc_dg.c
 ===================================================================
 --- a/src/svc_dg.c

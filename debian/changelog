@@ -5,6 +5,7 @@ libtirpc (1.1.4-1) UNRELEASED; urgency=medium
     - Remove dh-autoreconf, autotools-dev from build depends
   * Update debian/copyright to machine-readable format (DEP-5)
   * Add description to debian/patches/fix-manpage.diff
+  * Add description to debian/patches/03-kfreebsd.diff
 
  -- Josue Ortega <josue@debian.org>  Sun, 01 Sep 2019 11:36:24 -0600
 
