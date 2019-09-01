@@ -166,7 +166,7 @@ libtirpc (0.2.3-2) unstable; urgency=medium
   * Fix breakage introduced by 05-hurd-port.diff (Closes: #740491, #740574):
     - Include config.h from src/getpeereid.c so that the test on
       HAVE_SYS_USER_H actually works.
-    - Drop src/config.h which is an old copy of src/config.h.in. 
+    - Drop src/config.h which is an old copy of src/config.h.in.
 
  -- Aurelien Jarno <aurel32@debian.org>  Fri, 04 Jul 2014 23:13:14 +0200
 
@@ -194,7 +194,7 @@ libtirpc (0.2.2-7) unstable; urgency=low
 
 libtirpc (0.2.2-6) unstable; urgency=medium
 
-  * Orphan package. 
+  * Orphan package.
   * Acknowledge NMU.
 
  -- Steinar H. Gunderson <sesse@debian.org>  Sun, 02 Mar 2014 20:52:38 +0100
@@ -235,7 +235,7 @@ libtirpc (0.2.2-3) unstable; urgency=low
     * Replace usr/lib with usr/lib/* in *.install.
     * Up debian/compat level to 8, and bump debhelper dependency version
       to 8.1.3.
-    * Make libtirpc1 Pre-Depend on ${misc:Pre-Depends}. 
+    * Make libtirpc1 Pre-Depend on ${misc:Pre-Depends}.
     * Mark libtirpc1 as Multi-Arch: same.
 
  -- Steinar H. Gunderson <sesse@debian.org>  Sun, 03 Jul 2011 22:46:02 +0200
