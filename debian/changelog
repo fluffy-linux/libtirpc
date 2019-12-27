@@ -1,6 +1,7 @@
 libtirpc (1.2.5-1) UNRELEASED; urgency=medium
 
-  * New upstream release (1.2.5)
+  * New upstream release (1.2.5):
+    + Remove debian/patches/fix-manpage.diff, patch is no longer needed
 
  -- Josue Ortega <josue@debian.org>  Fri, 27 Dec 2019 07:39:04 -0600
 

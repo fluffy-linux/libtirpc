@@ -4,11 +4,9 @@ Description: Get source building on Hurd
  - Bind sockets on Hurd like on Linux.
 Author: Petter Reinholdtsen <pere@hungry.com>
 
-Index: b/configure.ac
-===================================================================
 --- a/configure.ac
 +++ b/configure.ac
-@@ -85,7 +85,7 @@ AC_CONFIG_HEADERS([config.h])
+@@ -93,7 +93,7 @@
  AC_PROG_LIBTOOL
  AC_HEADER_DIRENT
  AC_PREFIX_DEFAULT(/usr)
@@ -17,8 +15,6 @@ Index: b/configure.ac
  AC_CHECK_LIB([pthread], [pthread_create])
  AC_CHECK_FUNCS([getrpcbyname getrpcbynumber setrpcent endrpcent getrpcent])
  
-Index: b/src/auth_unix.c
-===================================================================
 --- a/src/auth_unix.c
 +++ b/src/auth_unix.c
 @@ -56,6 +56,11 @@
@@ -33,11 +29,9 @@ Index: b/src/auth_unix.c
  /* auth_unix.c */
  static void authunix_nextverf (AUTH *);
  static bool_t authunix_marshal (AUTH *, XDR *);
-Index: b/src/bindresvport.c
-===================================================================
 --- a/src/bindresvport.c
 +++ b/src/bindresvport.c
-@@ -61,7 +61,7 @@ bindresvport(sd, sin)
+@@ -64,7 +64,7 @@
          return bindresvport_sa(sd, (struct sockaddr *)sin);
  }
  
@@ -46,8 +40,6 @@ Index: b/src/bindresvport.c
  
  #define STARTPORT 600
  #define LOWPORT 512
-Index: b/src/getpeereid.c
-===================================================================
 --- a/src/getpeereid.c
 +++ b/src/getpeereid.c
 @@ -25,10 +25,14 @@
@@ -76,7 +68,7 @@ Index: b/src/getpeereid.c
  #ifdef XUCRED_VERSION
  	struct xucred uc;
  #define uid  cr_uid
-@@ -59,4 +66,5 @@ getpeereid(int s, uid_t *euid, gid_t *eg
+@@ -59,4 +66,5 @@
  	*euid = uc.uid;
  	*egid = uc.gid;
  	return (0);

@@ -2,11 +2,9 @@ Description: Fix build on non Linux architectures
 Author: Andreas Beckmann <anbe@debian.org>
 Last-Update: 2019-09-01
 
-Index: b/src/svc_dg.c
-===================================================================
 --- a/src/svc_dg.c
 +++ b/src/svc_dg.c
-@@ -648,6 +648,7 @@ cache_get(xprt, msg, replyp, replylenp)
+@@ -648,6 +648,7 @@
  void
  svc_dg_enable_pktinfo(int fd, const struct __rpc_sockinfo *si)
  {
@@ -14,7 +12,7 @@ Index: b/src/svc_dg.c
  	int val = 1;
  
  	switch (si->si_af) {
-@@ -660,6 +661,7 @@ svc_dg_enable_pktinfo(int fd, const stru
+@@ -660,6 +661,7 @@
  		break;
  #endif
  	}
@@ -22,7 +20,7 @@ Index: b/src/svc_dg.c
  }
  
  /*
-@@ -670,6 +672,7 @@ svc_dg_enable_pktinfo(int fd, const stru
+@@ -670,6 +672,7 @@
  int
  svc_dg_valid_pktinfo(struct msghdr *msg)
  {
@@ -30,7 +28,7 @@ Index: b/src/svc_dg.c
  	struct cmsghdr *cmsg;
  
  	if (!msg->msg_name)
-@@ -716,4 +719,7 @@ svc_dg_valid_pktinfo(struct msghdr *msg)
+@@ -716,4 +719,7 @@
  	}
  
  	return 1;
@@ -38,8 +36,6 @@ Index: b/src/svc_dg.c
 +        return 0;
 +#endif
  }
-Index: b/src/clnt_vc.c
-===================================================================
 --- a/src/clnt_vc.c
 +++ b/src/clnt_vc.c
 @@ -71,10 +71,12 @@
@@ -56,7 +52,7 @@ Index: b/src/clnt_vc.c
  /*
   * Credentials structure, used to verify the identity of a peer
   * process that has sent us a message. This is allocated by the
-@@ -90,6 +92,7 @@ struct cmsgcred {
+@@ -90,6 +92,7 @@
          short   cmcred_ngroups;         /* number or groups */
          gid_t   cmcred_groups[CMGROUP_MAX];     /* groups */
  };
@@ -64,8 +60,6 @@ Index: b/src/clnt_vc.c
  
  struct cmessage {
          struct cmsghdr cmsg;
-Index: b/src/getpeereid.c
-===================================================================
 --- a/src/getpeereid.c
 +++ b/src/getpeereid.c
 @@ -28,6 +28,7 @@
@@ -99,8 +93,6 @@ Index: b/src/getpeereid.c
  	if (error != 0)
  		return (error);
  	//	if (uc.cr_version != XUCRED_VERSION)
-Index: b/tirpc/reentrant.h
-===================================================================
 --- a/tirpc/reentrant.h
 +++ b/tirpc/reentrant.h
 @@ -36,7 +36,7 @@

@@ -25,11 +25,9 @@ Forwarded: no
 Reviewed-By: Petter Reinholdtsen
 Last-Update: 2014-03-03
 
-Index: b/src/rpc_generic.c
-===================================================================
 --- a/src/rpc_generic.c
 +++ b/src/rpc_generic.c
-@@ -107,12 +107,17 @@ __rpc_dtbsize()
+@@ -107,12 +107,17 @@
  {
  	static int tbsize;
  	struct rlimit rl;
