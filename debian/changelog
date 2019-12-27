@@ -1,4 +1,4 @@
-libtirpc (1.2.5-1) UNRELEASED; urgency=medium
+libtirpc (1.2.5-1) unstable; urgency=medium
 
   * New upstream release (1.2.5):
     + Remove debian/patches/fix-manpage.diff, patch is no longer needed
@@ -6,7 +6,7 @@ libtirpc (1.2.5-1) UNRELEASED; urgency=medium
   * debian/control: Add Rules-Requires-Root field
   * Add debian/tests
 
- -- Josue Ortega <josue@debian.org>  Fri, 27 Dec 2019 07:39:04 -0600
+ -- Josue Ortega <josue@debian.org>  Fri, 27 Dec 2019 08:11:57 -0600
 
 libtirpc (1.1.4-1) unstable; urgency=medium
 
