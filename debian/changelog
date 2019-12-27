@@ -4,6 +4,7 @@ libtirpc (1.2.5-1) UNRELEASED; urgency=medium
     + Remove debian/patches/fix-manpage.diff, patch is no longer needed
   * Bump Standards-Version to 4.4.1. No changes required
   * debian/control: Add Rules-Requires-Root field
+  * Add debian/tests
 
  -- Josue Ortega <josue@debian.org>  Fri, 27 Dec 2019 07:39:04 -0600
 
