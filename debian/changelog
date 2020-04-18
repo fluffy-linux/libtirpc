@@ -1,3 +1,9 @@
+libtirpc (1.2.6-1) UNRELEASED; urgency=medium
+
+  * New upstream release (1.2.6)
+
+ -- Josue Ortega <josue@debian.org>  Sat, 18 Apr 2020 15:52:29 -0600
+
 libtirpc (1.2.5-1) unstable; urgency=medium
 
   * New upstream release (1.2.5):
