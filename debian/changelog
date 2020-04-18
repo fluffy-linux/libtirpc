@@ -1,6 +1,7 @@
 libtirpc (1.2.6-1) UNRELEASED; urgency=medium
 
   * New upstream release (1.2.6)
+  * Bump Standards-Version to 4.5.0. No changes required
 
  -- Josue Ortega <josue@debian.org>  Sat, 18 Apr 2020 15:52:29 -0600
 
