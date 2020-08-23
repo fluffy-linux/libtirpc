@@ -45,3 +45,15 @@ Description: transport-independent RPC library - common files
  .
  This package contains the netconfig configuration file as well as the
  associated manpage.
+
+Package: libtirpc3-udeb
+Package-Type: udeb
+Architecture: any
+Section: debian-installer
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: transport-independent RPC library - udeb
+ This package contains a port of Sun's transport-independent RPC library to
+ Linux. The library is intended as a replacement for the RPC code in the GNU C
+ library, providing among others support for RPC (and in turn, NFS) over IPv6.
+ .
+ This is a cut-down library package for use in debian-installer.
