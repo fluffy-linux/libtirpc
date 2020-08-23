@@ -2,6 +2,8 @@ libtirpc (1.2.6-2) UNRELEASED; urgency=medium
 
   * Add udeb package. Thanks to  Aurelien Jarno <aurel32@debian.org> for
     the patch. (Closes: #968824)
+  * Bump debhelper-compat to use (= 13):
+    + Add debian/not-installed file
 
  -- Josue Ortega <josue@debian.org>  Sun, 23 Aug 2020 16:10:08 -0600
 
