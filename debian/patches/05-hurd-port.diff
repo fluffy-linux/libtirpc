@@ -3,6 +3,7 @@ Description: Get source building on Hurd
  - Define MAXHOSTNAMELEN to 64 if missing.
  - Bind sockets on Hurd like on Linux.
 Author: Petter Reinholdtsen <pere@hungry.com>
+Forwarded: not-needed
 
 --- a/configure.ac
 +++ b/configure.ac

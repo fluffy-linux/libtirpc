@@ -1,6 +1,8 @@
 libtirpc (1.2.6-3) UNRELEASED; urgency=medium
 
   * Source only upload to enable new package migration to testing
+  * debian/patches: Document header Forwarded as not-needed on patches
+    03-kfreebsd and 05-hurd-port
 
  -- Josue Ortega <josue@debian.org>  Sun, 11 Oct 2020 14:34:54 -0600
 
