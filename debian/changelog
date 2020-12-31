@@ -4,6 +4,7 @@ libtirpc (1.3.1-1) UNRELEASED; urgency=medium
     + Refresh patches:
       - debian/patches/03-kfreebsd.diff
       - debian/patches/06-hurd-client-port.diff
+  * debian/watch: Bump to Standard Version 4
 
  -- Josue Ortega <josue@debian.org>  Wed, 30 Dec 2020 17:51:46 -0600
 
