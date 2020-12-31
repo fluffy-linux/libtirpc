@@ -23,7 +23,7 @@ Author: Pino Toscano <pino@debian.org>
 Bug-Debian: http://bugs.debian.org/739674
 Forwarded: no
 Reviewed-By: Petter Reinholdtsen
-Last-Update: 2014-03-03
+Last-Update: 2020-03-03
 
 --- a/src/rpc_generic.c
 +++ b/src/rpc_generic.c
@@ -37,10 +37,10 @@ Last-Update: 2014-03-03
  		return (tbsize);
  	}
  	if (getrlimit(RLIMIT_NOFILE, &rl) == 0) {
--		return (tbsize = (int)rl.rlim_max);
-+		lim = rl.rlim_max;
+-		return (tbsize = (int)rl.rlim_cur);
++	    lim = rl.rlim_max;
 +		if (lim == RLIM_INFINITY) {
-+			lim = rl.rlim_cur;
++		  lim = rl.rlim_cur;
 +		}
 +		return (tbsize = (int)lim);
  	}

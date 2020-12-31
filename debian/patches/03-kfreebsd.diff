@@ -5,7 +5,7 @@ Forwarded: not-needed
 
 --- a/src/svc_dg.c
 +++ b/src/svc_dg.c
-@@ -648,6 +648,7 @@
+@@ -650,6 +650,7 @@
  void
  svc_dg_enable_pktinfo(int fd, const struct __rpc_sockinfo *si)
  {
@@ -13,7 +13,7 @@ Forwarded: not-needed
  	int val = 1;
  
  	switch (si->si_af) {
-@@ -660,6 +661,7 @@
+@@ -662,6 +663,7 @@
  		break;
  #endif
  	}
@@ -21,7 +21,7 @@ Forwarded: not-needed
  }
  
  /*
-@@ -670,6 +672,7 @@
+@@ -672,6 +674,7 @@
  int
  svc_dg_valid_pktinfo(struct msghdr *msg)
  {
@@ -29,7 +29,7 @@ Forwarded: not-needed
  	struct cmsghdr *cmsg;
  
  	if (!msg->msg_name)
-@@ -716,4 +719,7 @@
+@@ -718,4 +721,7 @@
  	}
  
  	return 1;
@@ -39,7 +39,7 @@ Forwarded: not-needed
  }
 --- a/src/clnt_vc.c
 +++ b/src/clnt_vc.c
-@@ -71,10 +71,12 @@
+@@ -72,10 +72,12 @@
  #define MCALL_MSG_SIZE 24
  
  #define CMGROUP_MAX    16
@@ -53,7 +53,7 @@ Forwarded: not-needed
  /*
   * Credentials structure, used to verify the identity of a peer
   * process that has sent us a message. This is allocated by the
-@@ -90,6 +92,7 @@
+@@ -91,6 +93,7 @@
          short   cmcred_ngroups;         /* number or groups */
          gid_t   cmcred_groups[CMGROUP_MAX];     /* groups */
  };
