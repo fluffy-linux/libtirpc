@@ -1,6 +1,9 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: package
 Source: https://sourceforge.net/projects/libtirpc/
+Comment: The original upstream tarball included a symlink to
+ /usr/share/automake-1.16/INSTALL. This source re-pack removes the symlink
+ and adds the INSTALL file to the package.
 
 Files: *
 Copyright: 2005 Bull S.A

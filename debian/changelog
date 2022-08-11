@@ -4,7 +4,10 @@ libtirpc (1.3.3+ds-1) UNRELEASED; urgency=medium
     + Refresh debian/patches.
     + Remove Fix-DoS-vulnerability-in-libtirpc.patch. Patch is not longer needed
       the changes have been applied by upstream.
-  * debian/copyright: Update debian/* copyright holder years.
+  * debian/copyright:
+    + Update debian/* copyright holder years.
+    + Document repack of upstream removing symlink
+      to /usr/share/automake-1.16/INSTALL file.
 
  -- Josue Ortega <josue@debian.org>  Thu, 11 Aug 2022 07:41:06 -0600
 
