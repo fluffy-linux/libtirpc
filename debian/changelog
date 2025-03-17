@@ -2,6 +2,8 @@ libtirpc (1.3.6+ds-1) UNRELEASED; urgency=medium
 
   * New upstream release (1.3.6):
     + Refresh debian/paches{03-kfreebsd.diff,05-hurd-port.diff}.
+  * debian/control: Remove obsolete package dependency: pkg-config in
+    order to use pkgconf.
 
  -- Josue Ortega <josue@debian.org>  Fri, 02 Aug 2024 14:50:49 +0900
 
