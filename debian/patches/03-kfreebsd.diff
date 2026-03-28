@@ -5,7 +5,7 @@ Forwarded: not-needed
 
 --- a/src/svc_dg.c
 +++ b/src/svc_dg.c
-@@ -653,6 +653,7 @@
+@@ -650,6 +650,7 @@
  void
  svc_dg_enable_pktinfo(int fd, const struct __rpc_sockinfo *si)
  {
@@ -13,7 +13,7 @@ Forwarded: not-needed
  	int val = 1;
  
  	switch (si->si_af) {
-@@ -665,6 +666,7 @@
+@@ -662,6 +663,7 @@
  		break;
  #endif
  	}
@@ -21,7 +21,7 @@ Forwarded: not-needed
  }
  
  /*
-@@ -675,6 +677,7 @@
+@@ -672,6 +674,7 @@
  int
  svc_dg_valid_pktinfo(struct msghdr *msg)
  {
@@ -29,7 +29,7 @@ Forwarded: not-needed
  	struct cmsghdr *cmsg;
  
  	if (!msg->msg_name)
-@@ -721,4 +724,7 @@
+@@ -718,4 +721,7 @@
  	}
  
  	return 1;

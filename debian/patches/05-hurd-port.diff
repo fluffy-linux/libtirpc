@@ -70,7 +70,7 @@ Last-Update: 2025-03-17
  #endif
 --- a/configure.ac
 +++ b/configure.ac
-@@ -160,7 +160,7 @@
+@@ -200,7 +200,7 @@
  AC_CHECK_HEADERS([arpa/inet.h fcntl.h libintl.h limits.h locale.h
  netdb.h netinet/in.h stddef.h stdint.h stdlib.h string.h sys/ioctl.h
  sys/param.h sys/socket.h sys/time.h syslog.h unistd.h features.h
