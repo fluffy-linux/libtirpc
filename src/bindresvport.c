@@ -42,6 +42,7 @@
 #include <stdio.h>
 #include <ctype.h>
 #include <errno.h>
+#include <glob.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
@@ -73,24 +74,27 @@ bindresvport(sd, sin)
 
 /*
  * Read the file /etc/bindresvport.blacklist, so that we don't bind
- * to these ports.
+ * to these ports.  The build can give a list of files, "FILE:FILE...", in
+ * which a component can be `*`: all their ports count.
  */
+#ifndef BLACKLIST_FILES
+#define BLACKLIST_FILES "/etc/bindresvport.blacklist"
+#endif
 
 static int blacklist_read;
 static int *list;
 static int list_size = 0;
 
 static void
-load_blacklist (void)
+load_blacklist_file (const char *name)
 {
   FILE *fp;
   char *buf = NULL;
   size_t buflen = 0;
-  int size = 0, ptr = 0;
+  static int size = 0;
+  int ptr = list_size;
 
-  blacklist_read = 1;
-
-  fp = fopen ("/etc/bindresvport.blacklist", "r");
+  fp = fopen (name, "r");
   if (NULL == fp)
     return;
 
@@ -129,6 +133,7 @@ load_blacklist (void)
 	  list = realloc (list, size * sizeof (int));
 	  if (list == NULL)
 	    {
+	      size = list_size = 0;
 	      free (buf);
 	      fclose (fp);
 	      return;
@@ -144,6 +149,21 @@ load_blacklist (void)
     free (buf);
 
   list_size = ptr;
+}
+
+static void
+load_blacklist (void)
+{
+  glob_t files;
+  size_t i;
+
+  blacklist_read = 1;
+
+  if (glob (BLACKLIST_FILES, GLOB_PATHS, NULL, &files) != 0)
+    return;
+  for (i = 0; i < files.gl_pathc; i++)
+    load_blacklist_file (files.gl_pathv[i]);
+  globfree (&files);
 }
 
 int

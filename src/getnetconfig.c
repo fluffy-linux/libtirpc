@@ -32,6 +32,7 @@
  
 #include <pthread.h>
 #include <reentrant.h>
+#include <glob.h>
 #include <stdio.h>
 #include <errno.h>
 #include <netconfig.h>
@@ -90,6 +91,7 @@ static const char * const _nc_errors[] = {
 
 struct netconfig_info {
     int		eof;	/* all entries has been read */
+    size_t	file;	/* which of the database's files nc_file is */
     int		ref;	/* # of times setnetconfig() has been called */
     struct netconfig_list	*head;	/* head of the list */
     struct netconfig_list	*tail;	/* last of the list */
@@ -118,7 +120,7 @@ static struct netconfig *dup_ncp(struct netconfig *);
 
 
 static FILE *nc_file;		/* for netconfig db */
-static struct netconfig_info	ni = { 0, 0, NULL, NULL};
+static struct netconfig_info	ni = { 0, 0, 0, NULL, NULL};
 extern pthread_mutex_t nc_db_lock;
 
 #define MAXNETCONFIGLINE    1000
@@ -159,6 +161,70 @@ __nc_error()
 }
 
 #define nc_error        (*(__nc_error()))
+
+/*
+ * The files of the database.  The build can give a list, "FILE:FILE...", in
+ * which a component can be `*`: of several entries for a netid the first
+ * counts.
+ */
+#ifndef NETCONFIG_FILES
+#define NETCONFIG_FILES NETCONFIG
+#endif
+
+/*
+ * Open file i of the database.
+ */
+static FILE *
+nc_open(size_t i)
+{
+    glob_t files;
+    FILE *file = NULL;
+
+    if (glob(NETCONFIG_FILES, GLOB_PATHS, NULL, &files) != 0)
+	return (NULL);
+    if (i < files.gl_pathc)
+	file = fopen(files.gl_pathv[i], "r");
+    globfree(&files);
+    return (file);
+}
+
+/*
+ * Read the next entry's line, from *file, which is the database's file *i,
+ * or from the files after it.  Returns NULL after the last.
+ */
+static char *
+nc_gets(char *line, FILE **file, size_t *i)
+{
+    FILE *next;
+
+    for (;;) {
+	while (fgets(line, MAXNETCONFIGLINE, *file) != NULL)
+	    if (*line != '#')
+		return (line);
+	if ((next = nc_open(*i + 1)) == NULL)
+	    return (NULL);
+	fclose(*file);
+	*file = next;
+	++*i;
+    }
+}
+
+/*
+ * Whether an entry for this line's netid has been read already.
+ */
+static int
+nc_known(const char *line)
+{
+    struct netconfig_list *list;
+    size_t len = strcspn(line, "\t ");
+
+    for (list = ni.head; list != NULL; list = list->next)
+	if (strncmp(list->ncp->nc_netid, line, len) == 0 &&
+		list->ncp->nc_netid[len] == '\0')
+	    return (1);
+    return (0);
+}
+
 /*
  * A call to setnetconfig() establishes a /etc/netconfig "session".  A session
  * "handle" is returned on a successful call.  At the start of a session (after
@@ -194,7 +260,7 @@ setnetconfig()
      */
     mutex_lock(&nc_db_lock);
     ni.ref++;
-    if ((nc_file != NULL) || (nc_file = fopen(NETCONFIG, "r")) != NULL) {
+    if ((nc_file != NULL) || (nc_file = nc_open(0)) != NULL) {
 	nc_vars->valid = NC_VALID;
 	nc_vars->flag = 0;
 	nc_vars->nc_configs = ni.head;
@@ -292,13 +358,13 @@ getnetconfig(void *handlep)
      * Read a line from netconfig file.
      */
     do {
-	if (fgets(stringp, MAXNETCONFIGLINE, nc_file) == NULL) {
+	if (nc_gets(stringp, &nc_file, &ni.file) == NULL) {
 	    free(stringp);
 	    ni.eof = 1;
 	    mutex_unlock(&nc_db_lock);
 	    return (NULL);
         }
-    } while (*stringp == '#');
+    } while (nc_known(stringp));
 
     list = (struct netconfig_list *) malloc(sizeof (struct netconfig_list));
     if (list == NULL) {
@@ -387,6 +453,7 @@ endnetconfig(void *handlep)
      */
     q = p = ni.head;
     ni.eof = ni.ref = 0;
+    ni.file = 0;
     ni.head = NULL;
     ni.tail = NULL;
     while (q) {
@@ -418,6 +485,7 @@ struct netconfig *
 getnetconfigent(const char *netid)
 {
     FILE *file;		/* NETCONFIG db's file pointer */
+    size_t i = 0;	/* which of the db's files it is */
     char *linep;	/* holds current netconfig line */
     char *stringp;	/* temporary string pointer */
     struct netconfig *ncp = NULL;   /* returned value */
@@ -460,7 +528,7 @@ getnetconfigent(const char *netid)
     }
     mutex_unlock(&nc_db_lock);
 
-    if ((file = fopen(NETCONFIG, "r")) == NULL) {
+    if ((file = nc_open(0)) == NULL) {
 	nc_error = NC_NONETCONFIG;
 	return (NULL);
     }
@@ -474,11 +542,7 @@ getnetconfigent(const char *netid)
 	ptrdiff_t len;
 	char *tmpp;	/* tmp string pointer */
 
-	do {
-	    if ((stringp = fgets(linep, MAXNETCONFIGLINE, file)) == NULL) {
-		break;
-	    }
-	} while (*stringp == '#');
+	stringp = nc_gets(linep, &file, &i);
 	if (stringp == NULL) {	    /* eof */
 	    break;
 	}
