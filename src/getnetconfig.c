@@ -190,7 +190,8 @@ nc_open(size_t i)
 
 /*
  * Read the next entry's line, from *file, which is the database's file *i,
- * or from the files after it.  Returns NULL after the last.
+ * or from the files after it: an empty line would end the whole list.
+ * Returns NULL after the last.
  */
 static char *
 nc_gets(char *line, FILE **file, size_t *i)
@@ -199,7 +200,7 @@ nc_gets(char *line, FILE **file, size_t *i)
 
     for (;;) {
 	while (fgets(line, MAXNETCONFIGLINE, *file) != NULL)
-	    if (*line != '#')
+	    if (*line != '#' && line[strspn(line, "\t \n")] != '\0')
 		return (line);
 	if ((next = nc_open(*i + 1)) == NULL)
 	    return (NULL);
@@ -609,7 +610,7 @@ struct netconfig *ncp)	/* where to put results */
     char    *lasts;
 
     nc_error = NC_BADFILE;	/* nearly anything that breaks is for this reason */
-    stringp[strlen(stringp)-1] = '\0';	/* get rid of newline */
+    stringp[strcspn(stringp, "\n")] = '\0';	/* get rid of newline */
     /* netid */
     if ((ncp->nc_netid = strtok_r(stringp, "\t ", &lasts)) == NULL) {
 	return (-1);
